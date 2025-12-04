@@ -1,7 +1,3 @@
-Berikut adalah **dokumen spesifikasi lengkap** untuk website **WorkManage** berbasis **HTML + CSS + JS + Bootstrap** untuk frontend, dan **PHP Native + MySQL** untuk backend. Spesifikasi ini cocok digunakan sebagai **dasar pengembangan**, **laporan proyek**, maupun **panduan implementasi hosting**.
-
----
-
 # ✅ **1. Gambaran Umum Sistem — WorkManage**
 
 **WorkManage** adalah aplikasi manajemen tugas dan aktivitas berbasis web yang berfungsi untuk:
@@ -97,33 +93,57 @@ Pengingat otomatis:
 
 ```
 /workmanage/
+│
 ├── index.php
 ├── login.php
 ├── register.php
+├── logout.php
+│
 ├── dashboard.php
+│
 ├── tasks/
-│   ├── list.php
+│   ├── index.php
 │   ├── add.php
 │   ├── edit.php
-│   └── delete.php
+│   ├── delete.php
+│   └── update-status.php
+│
 ├── calendar/
 │   └── index.php
+│
+├── notifications/
+│   └── index.php
+│
 ├── api/
 │   ├── tasks.php
-│   ├── calendar.php
-│   └── notifications.php
+│   ├── notifications.php
+│   └── calendar.php
+│
 ├── includes/
 │   ├── db.php
+│   ├── auth.php
 │   ├── header.php
+│   ├── navbar.php
+│   ├── sidebar.php
 │   ├── footer.php
-│   └── auth.php
+│   └── functions.php
+│
 ├── assets/
 │   ├── css/
+│   │   └── style.css
 │   ├── js/
+│   │   ├── main.js
+│   │   ├── tasks.js
+│   │   └── calendar.js
 │   ├── img/
 │   └── icons/
-└── cron/
-    └── reminder.php
+│
+├── cron/
+│   └── reminder.php
+│
+└── config/
+    └── config.php
+
 ```
 
 ---
@@ -344,7 +364,49 @@ Jika kamu ingin, aku bisa lanjutkan dengan:
 ✅ Membuat **ERD database lengkap**
 ✅ Membuat **flowchart sistem**
 ✅ Membuat **file struktur backend siap pakai**
-✅ Membuat **kode awal backend API**
-✅ Membuat **UI template dengan Bootstrap**
+
+---
+
+# ERD
+
++-------------------+
+|      USERS        |
++-------------------+
+| id (PK)           |
+| name              |
+| email             |
+| password          |
+| created_at        |
++---------+---------+
+          |
+          | 1..N
+          |
++---------v---------+
+|      TASKS        |
++-------------------+
+| id (PK)           |
+| user_id (FK)      |
+| title             |
+| description       |
+| priority          |
+| due_date          |
+| status            |
+| created_at        |
++---------+---------+
+          |
+          | 1..N
+          |
++---------v---------+
+|   NOTIFICATIONS   |
++-------------------+
+| id (PK)           |
+| task_id (FK)      |
+| user_id (FK)      |
+| message           |
+| send_date         |
+| is_read           |
++-------------------+
+
+
 
 Tinggal bilang: **"lanjutkan bagian X"**.
